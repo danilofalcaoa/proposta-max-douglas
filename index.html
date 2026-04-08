@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposta de Parceria — Max Douglas × Sólida Growth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       DESIGN TOKENS — Sólida Growth Design System v1.0
+    ============================================================ */
+    :root {
+      --grafite:      #313236;
+      --grafite-deep: #1e1f22;
+      --grafite-mid:  #3d3e43;
+      --gold:         #d4af37;
+      --gold-light:   #e9d7ab;
+      --gold-deep:    #b3935f;
+      --cream:        #f5f5f5;
+      --white:        #ffffff;
+      --muted:        #8a8b8f;
+      --wa-green:     #25D366;
+      --good-bg:      rgba(212,175,55,0.12);
+      --good-text:    #d4af37;
+      --down-bg:      rgba(220,38,38,0.15);
+      --down-text:    #f87171;
+      --neutral-bg:   rgba(255,255,255,0.08);
+      --neutral-text: rgba(245,245,245,0.5);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans:  'Montserrat', Arial, sans-serif;
+
+      --section-pad: clamp(64px, 8vw, 100px) clamp(20px, 5vw, 40px);
+      --inner-max: 1000px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      background: var(--grafite-deep);
+      color: var(--cream);
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    strong { font-weight: 700; }
+
+    /* ============================================================
+       LAYOUT
+    ============================================================ */
+    .section-inner {
+      max-width: var(--inner-max);
+      margin: 0 auto;
+    }
+
+    section {
+      padding: var(--section-pad);
+    }
+
+    .section-deep  { background: var(--grafite-deep); }
+    .section-dark  { background: var(--grafite); }
+    .section-cream { background: var(--cream); }
+
+    /* ============================================================
+       DIVIDERS
+    ============================================================ */
+    .divider-dark-cream { height: 4px; background: linear-gradient(to right, #1e1f22, #d4af37, #f5f5f5); }
+    .divider-cream-dark { height: 4px; background: linear-gradient(to right, #f5f5f5, #d4af37, #1e1f22); }
+
+    /* ============================================================
+       EYEBROW / TITLE / DESC
+    ============================================================ */
+    .section-eyebrow {
+      font: 700 0.68rem/1 var(--font-sans);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font: 700 clamp(1.6rem, 3vw, 2.4rem)/1.15 var(--font-serif);
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    .section-cream .section-title { color: var(--grafite); }
+
+    .section-desc {
+      font: 400 1rem/1.65 var(--font-sans);
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* ============================================================
+       HERO / CAPA
+    ============================================================ */
+    .hero {
+      background: var(--grafite-deep);
+      padding: clamp(80px, 10vw, 120px) clamp(20px, 5vw, 40px) clamp(64px, 8vw, 100px);
+    }
+
+    .hero-inner {
+      max-width: var(--inner-max);
+      margin: 0 auto;
+    }
+
+    .hero-logo {
+      margin-bottom: 64px;
+    }
+
+    .logo-solida {
+      font: 700 1.4rem/1 var(--font-serif);
+      letter-spacing: 0.05em;
+      color: var(--cream);
+    }
+
+    .logo-dot { color: var(--gold); }
+
+    .logo-growth {
+      font: 300 0.7rem/1 var(--font-sans);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--muted);
+      display: block;
+      margin-top: 3px;
+    }
+
+    .hero-tag {
+      font: 700 0.65rem/1 var(--font-sans);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: var(--good-bg);
+      border: 1px solid rgba(212,175,55,0.25);
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font: 700 clamp(2.4rem, 5vw, 4rem)/1.1 var(--font-serif);
+      color: var(--cream);
+      margin-bottom: 20px;
+      max-width: 700px;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font: 300 1.05rem/1.7 var(--font-sans);
+      color: rgba(245,245,245,0.65);
+      max-width: 560px;
+      margin-bottom: 48px;
+    }
+
+    .hero-meta {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-meta-label {
+      font: 700 0.62rem/1 var(--font-sans);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,0.3);
+    }
+
+    .hero-meta-value {
+      font: 500 0.88rem/1 var(--font-sans);
+      color: rgba(245,245,245,0.75);
+    }
+
+    /* ============================================================
+       CONTEXTO DO PROJETO
+    ============================================================ */
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .context-card {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 22px 20px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .context-card-label {
+      font: 700 0.65rem/1 var(--font-sans);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .context-card-val {
+      font: 700 1.6rem/1 var(--font-sans);
+      color: var(--grafite);
+      margin-bottom: 8px;
+    }
+
+    .context-card-desc {
+      font: 400 0.82rem/1.5 var(--font-sans);
+      color: var(--muted);
+    }
+
+    /* ============================================================
+       KPI CARDS (dark version)
+    ============================================================ */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-card-dark {
+      background: var(--grafite-mid);
+      border-radius: 8px;
+      padding: 22px 20px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .kpi-label {
+      font: 700 0.65rem/1 var(--font-sans);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,0.4);
+      margin-bottom: 10px;
+    }
+
+    .kpi-val {
+      font: 700 1.9rem/1 var(--font-sans);
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+
+    .kpi-ref {
+      font: 300 0.72rem/1 var(--font-sans);
+      color: rgba(245,245,245,0.3);
+      margin-top: 6px;
+    }
+
+    /* ============================================================
+       BADGES
+    ============================================================ */
+    .badge-good {
+      background: var(--good-bg);
+      color: var(--good-text);
+      font: 700 0.65rem var(--font-sans);
+      padding: 3px 10px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .badge-neutral {
+      background: var(--neutral-bg);
+      color: var(--neutral-text);
+      font: 700 0.65rem var(--font-sans);
+      padding: 3px 10px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    /* ============================================================
+       INSIGHT BOX
+    ============================================================ */
+    .insight-box {
+      background: rgba(212,175,55,0.08);
+      border: 1px solid rgba(212,175,55,0.25);
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-top: 28px;
+    }
+
+    .insight-label {
+      font: 700 0.65rem var(--font-sans);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .insight-text {
+      font: 400 0.95rem/1.65 var(--font-sans);
+      color: rgba(245,245,245,0.82);
+      margin: 0;
+    }
+
+    .insight-box-light {
+      background: rgba(212,175,55,0.07);
+      border: 1px solid rgba(179,147,95,0.3);
+      border-radius: 8px;
+      padding: 22px 26px;
+      margin-top: 28px;
+    }
+
+    .insight-box-light .insight-label { color: var(--gold-deep); }
+    .insight-box-light .insight-text  { color: var(--grafite); font: 400 0.95rem/1.65 var(--font-sans); margin: 0; }
+
+    /* ============================================================
+       PROPOSTA — ESCOPO (lista de entregas)
+    ============================================================ */
+    .scope-list {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .scope-list li {
+      font: 400 0.9rem/1.6 var(--font-sans);
+      color: rgba(245,245,245,0.78);
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .scope-list li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .scope-list-light li {
+      color: var(--grafite);
+      border-bottom-color: rgba(0,0,0,0.07);
+    }
+
+    /* ============================================================
+       PROPOSTA — DIVISÃO + TABELA
+    ============================================================ */
+    .split-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .split-card {
+      border-radius: 8px;
+      padding: 24px 22px;
+      text-align: center;
+    }
+
+    .split-card-dark {
+      background: var(--grafite-mid);
+      border: 1px solid rgba(212,175,55,0.15);
+    }
+
+    .split-card-light {
+      background: var(--white);
+      border: 1px solid rgba(179,147,95,0.2);
+    }
+
+    .split-who {
+      font: 700 0.65rem var(--font-sans);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,0.4);
+      margin-bottom: 10px;
+    }
+
+    .split-card-light .split-who { color: var(--muted); }
+
+    .split-pct {
+      font: 700 3rem/1 var(--font-serif);
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .split-card-light .split-pct { color: var(--gold-deep); }
+
+    .split-name {
+      font: 500 0.82rem/1.3 var(--font-sans);
+      color: rgba(245,245,245,0.6);
+    }
+
+    .split-card-light .split-name { color: var(--grafite); }
+
+    /* ============================================================
+       TABELA DE INVESTIMENTO
+    ============================================================ */
+    .invest-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 28px;
+    }
+
+    .invest-table th {
+      font: 700 0.62rem var(--font-sans);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .invest-table td {
+      font: 400 0.88rem/1.4 var(--font-sans);
+      color: rgba(245,245,245,0.78);
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .invest-table tr:last-child td {
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--cream);
+    }
+
+    .invest-table-light th {
+      color: var(--gold-deep);
+      border-bottom-color: rgba(179,147,95,0.25);
+    }
+
+    .invest-table-light td {
+      color: var(--grafite);
+      border-bottom-color: rgba(0,0,0,0.06);
+    }
+
+    .invest-table-light tr:last-child td {
+      color: var(--grafite);
+      font-weight: 700;
+    }
+
+    /* ============================================================
+       PROJECTION CARDS (3 propostas)
+    ============================================================ */
+    .proj-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .proj-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(212,175,55,0.15);
+      border-radius: 8px;
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    .proj-card-rec {
+      border: 2px solid var(--gold);
+      background: rgba(212,175,55,0.07);
+    }
+
+    .proj-card-label {
+      font: 700 0.62rem var(--font-sans);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,0.4);
+      margin-bottom: 10px;
+    }
+
+    .proj-card-rec .proj-card-label { color: var(--gold); }
+
+    .proj-card-invest {
+      font: 700 1.2rem var(--font-sans);
+      color: var(--cream);
+      margin-bottom: 6px;
+    }
+
+    .proj-card-result {
+      font: 700 2.4rem/1 var(--font-serif);
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .proj-card-result-label {
+      font: 400 0.72rem var(--font-sans);
+      color: rgba(245,245,245,0.4);
+      margin-bottom: 14px;
+    }
+
+    .proj-card-sub {
+      font: 300 0.78rem/1.5 var(--font-sans);
+      color: rgba(245,245,245,0.4);
+    }
+
+    /* ============================================================
+       COMPARATIVO
+    ============================================================ */
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 32px;
+    }
+
+    .compare-table th {
+      font: 700 0.65rem var(--font-sans);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 12px 16px;
+      text-align: center;
+      border-bottom: 2px solid rgba(179,147,95,0.3);
+      color: var(--grafite);
+    }
+
+    .compare-table th:first-child { text-align: left; }
+
+    .compare-table th.col-rec {
+      color: var(--gold-deep);
+      background: rgba(212,175,55,0.08);
+      border-bottom-color: var(--gold-deep);
+    }
+
+    .compare-table td {
+      font: 400 0.88rem/1.4 var(--font-sans);
+      color: var(--grafite);
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+      text-align: center;
+    }
+
+    .compare-table td:first-child {
+      text-align: left;
+      font-weight: 600;
+      color: var(--grafite);
+    }
+
+    .compare-table td.col-rec {
+      background: rgba(212,175,55,0.06);
+      font-weight: 600;
+      color: var(--grafite);
+    }
+
+    .compare-table tr:last-child td { border-bottom: none; }
+
+    /* ============================================================
+       CTA BOX (recomendação)
+    ============================================================ */
+    .cta-box {
+      background: linear-gradient(135deg, var(--gold-deep) 0%, var(--gold) 100%);
+      border-radius: 10px;
+      padding: 40px 36px;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .cta-title {
+      font: 700 clamp(1.4rem, 2.5vw, 2rem)/1.2 var(--font-serif);
+      color: var(--grafite-deep);
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .cta-sub {
+      font: 400 0.9rem/1.6 var(--font-sans);
+      color: rgba(30,31,34,0.65);
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .cta-stat-val {
+      font: 700 1.5rem var(--font-sans);
+      color: var(--grafite-deep);
+    }
+
+    .cta-stat-label {
+      font: 700 0.6rem var(--font-sans);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(30,31,34,0.5);
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       NEXT STEPS
+    ============================================================ */
+    .next-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .next-step-card {
+      background: var(--grafite-mid);
+      border-radius: 8px;
+      padding: 22px 20px;
+    }
+
+    .next-step-label {
+      font: 700 0.62rem var(--font-sans);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .next-step-text {
+      font: 400 0.85rem/1.6 var(--font-sans);
+      color: rgba(245,245,245,0.7);
+    }
+
+    /* ============================================================
+       PROPOSTA NÚMERO (hero de cada proposta)
+    ============================================================ */
+    .proposal-hero {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+
+    .proposal-num {
+      font: 700 5rem/1 var(--font-serif);
+      color: rgba(212,175,55,0.15);
+      line-height: 1;
+    }
+
+    .proposal-title-block {}
+
+    .proposal-name {
+      font: 700 clamp(1.4rem, 2.5vw, 2rem)/1.15 var(--font-serif);
+      color: var(--cream);
+    }
+
+    .section-cream .proposal-name { color: var(--grafite); }
+
+    .proposal-tagline {
+      font: 400 0.88rem/1.4 var(--font-sans);
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ============================================================
+       STAR CARDS (entregas highlight)
+    ============================================================ */
+    .star-card-light {
+      background: var(--white);
+      border-radius: 8px;
+      padding: 24px 20px;
+      border-top: 3px solid var(--gold-deep);
+    }
+
+    /* ============================================================
+       CENÁRIOS DE PROJEÇÃO
+    ============================================================ */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .scenario-card {
+      border-radius: 8px;
+      padding: 20px 18px;
+      border-top: 3px solid transparent;
+    }
+
+    .scenario-ruim  { background: rgba(255,255,255,0.04); border-top-color: rgba(245,245,245,0.2); }
+    .scenario-bom   { background: rgba(212,175,55,0.07);  border-top-color: var(--gold); }
+    .scenario-otimo { background: rgba(212,175,55,0.13);  border-top-color: var(--gold); }
+
+    .scenario-ruim-light  { background: rgba(0,0,0,0.04); border-top-color: rgba(0,0,0,0.15); }
+    .scenario-bom-light   { background: rgba(212,175,55,0.07); border-top-color: var(--gold-deep); }
+    .scenario-otimo-light { background: rgba(212,175,55,0.14); border-top-color: var(--gold-deep); }
+
+    .scenario-label {
+      font: 700 0.62rem var(--font-sans);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,0.4);
+      margin-bottom: 4px;
+    }
+
+    .scenario-bom .scenario-label,
+    .scenario-otimo .scenario-label { color: var(--gold); }
+
+    .scenario-label-light { color: var(--muted) !important; }
+    .scenario-bom-light .scenario-label,
+    .scenario-otimo-light .scenario-label { color: var(--gold-deep); }
+
+    .scenario-conv {
+      font: 500 0.78rem var(--font-sans);
+      color: rgba(245,245,245,0.5);
+      margin-bottom: 14px;
+    }
+
+    .scenario-conv-light { color: var(--muted); }
+
+    .scenario-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font: 400 0.8rem var(--font-sans);
+      color: rgba(245,245,245,0.6);
+    }
+
+    .scenario-row-light {
+      border-bottom-color: rgba(0,0,0,0.06);
+      color: var(--muted);
+    }
+
+    .scenario-row:last-child { border-bottom: none; }
+    .scenario-row span:last-child { font-weight: 600; color: var(--cream); }
+    .scenario-row-light span:last-child { color: var(--grafite); }
+
+    .scenario-row.highlight span:last-child {
+      color: var(--gold);
+      font: 700 1rem var(--font-sans);
+    }
+
+    .scenario-row.highlight-light span:last-child {
+      color: var(--gold-deep);
+      font: 700 1rem var(--font-sans);
+    }
+
+    .scenario-row.alert span:last-child {
+      color: #f87171;
+      font: 700 1rem var(--font-sans);
+    }
+
+    @media (max-width: 768px) {
+      .scenario-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    .footer {
+      background: var(--grafite-deep);
+      padding: 36px 40px;
+      text-align: center;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+
+    .footer-logo {
+      font: 700 1rem var(--font-serif);
+      letter-spacing: 0.1em;
+      color: rgba(245,245,245,0.3);
+      margin-bottom: 8px;
+    }
+
+    .footer-text {
+      font: 300 0.72rem/1.7 var(--font-sans);
+      color: rgba(245,245,245,0.18);
+    }
+
+    /* ============================================================
+       ANIMAÇÕES DE ENTRADA
+    ============================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ============================================================
+       RESPONSIVIDADE
+    ============================================================ */
+    @media (max-width: 768px) {
+      section { padding: 56px 20px; }
+      .kpi-grid       { grid-template-columns: repeat(2, 1fr); }
+      .context-grid   { grid-template-columns: repeat(2, 1fr); }
+      .proj-cards     { grid-template-columns: 1fr; }
+      .cta-stats      { grid-template-columns: repeat(2, 1fr); }
+      .next-steps     { grid-template-columns: 1fr; }
+      .split-box      { grid-template-columns: 1fr; }
+      .hero-meta      { flex-direction: column; gap: 16px; }
+      .proposal-num   { font-size: 3.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .kpi-grid       { grid-template-columns: 1fr; }
+      .context-grid   { grid-template-columns: 1fr; }
+      .cta-stats      { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       SEÇÃO 1 — HERO / CAPA (grafite-deep)
+  ============================================================ -->
+  <header class="hero">
+    <div class="hero-inner">
+
+      <div class="hero-logo">
+        <span class="logo-solida">Sólida<span class="logo-dot">.</span></span>
+        <span class="logo-growth">Growth</span>
+      </div>
+
+      <span class="hero-tag">Proposta de Parceria</span>
+
+      <h1 class="hero-title fade-in">
+        Vamos lançar o <em>Max Douglas</em> juntos.
+      </h1>
+
+      <p class="hero-sub fade-in">
+        Três modelos de parceria para você escolher o que faz mais sentido — com tudo detalhado: escopo, investimentos e projeção de retorno.
+      </p>
+
+      <div class="hero-meta fade-in">
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Para</span>
+          <span class="hero-meta-value">Max Douglas</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">De</span>
+          <span class="hero-meta-value">Solidagrowth</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Projeto</span>
+          <span class="hero-meta-value">@bebe.entende — Webinário Pago</span>
+        </div>
+        <div class="hero-meta-item">
+          <span class="hero-meta-label">Data</span>
+          <span class="hero-meta-value">Abril de 2026</span>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <div class="divider-dark-cream"></div>
+
+  <!-- ============================================================
+       SEÇÃO 2 — O PROJETO (cream)
+  ============================================================ -->
+  <section class="section-cream">
+    <div class="section-inner">
+
+      <p class="section-eyebrow">O Projeto</p>
+      <h2 class="section-title">O que está em jogo aqui.</h2>
+      <p class="section-desc">Você tem audiência, autoridade e um método comprovado na prática. O que faltou no lançamento anterior foi estrutura. É isso que nós trazemos.</p>
+
+      <div class="context-grid fade-in">
+        <div class="context-card">
+          <div class="context-card-label">Produto Principal</div>
+          <div class="context-card-val">Mentoria</div>
+          <div class="context-card-desc">18 encontros, 2x por semana. Método para criar filhos com inteligência emocional desde os primeiros meses.</div>
+        </div>
+        <div class="context-card">
+          <div class="context-card-label">Histórico de Vendas</div>
+          <div class="context-card-val">1 de 27</div>
+          <div class="context-card-desc">Uma venda gerada com audiência mínima e sem estrutura de funil. O problema não foi conversão — foi volume.</div>
+        </div>
+        <div class="context-card">
+          <div class="context-card-label">Potencial de Alcance</div>
+          <div class="context-card-val">+460k</div>
+          <div class="context-card-desc">Engajamento no reel de maior performance. A audiência existe e está ativa. Precisamos canalizá-la.</div>
+        </div>
+      </div>
+
+      <div class="insight-box-light fade-in">
+        <div class="insight-label">A Estratégia</div>
+        <p class="insight-text">
+          Webinário pago com ingresso de <strong>R$27–47</strong> — a promessa é simples e direta: <em>"O seu bebê vai parar de chorar."</em> O dinheiro das inscrições financia os anúncios. Dentro do webinário, fazemos o pitch da mentoria. Todo o investimento vem de você. Nós entramos com execução completa.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider-cream-dark"></div>
+
+  <!-- ============================================================
+       SEÇÃO 3 — PROPOSTA 1 (grafite)
+  ============================================================ -->
+  <section class="section-dark">
+    <div class="section-inner">
+
+      <div class="proposal-hero fade-in">
+        <div class="proposal-num">01</div>
+        <div class="proposal-title-block">
+          <div class="proposal-name">Fee Fixo + Participação</div>
+          <div class="proposal-tagline">R$2.000 fixo + 30% da receita total gerada.</div>
+        </div>
+      </div>
+
+      <p class="section-eyebrow">O que entregamos</p>
+
+      <ul class="scope-list fade-in">
+        <li>Pesquisa de audiência com formulário + ebook de incentivo (mapeamento do ICP antes do lançamento)</li>
+        <li>Estratégia completa do lançamento (funil, oferta, precificação)</li>
+        <li>Criação da página de inscrição do webinário</li>
+        <li>Roteiro e artes para os reels de aquecimento</li>
+        <li>Configuração das ferramentas (plataforma de pagamento, grupo de inscritos, email)</li>
+        <li>Criação das peças criativas para os anúncios pagos</li>
+        <li>Script completo do webinário — do início ao pitch de vendas</li>
+        <li>Acompanhamento ao vivo no dia do evento</li>
+        <li>Sequência de follow-up pós-webinário (mensagens e emails de fechamento)</li>
+      </ul>
+
+      <p class="section-eyebrow">Remuneração da Solidagrowth</p>
+
+      <div class="split-box fade-in">
+        <div class="split-card split-card-dark">
+          <div class="split-who">Fee Fixo</div>
+          <div class="split-pct">R$2.000</div>
+          <div class="split-name">pago antes de começar</div>
+        </div>
+        <div class="split-card split-card-dark">
+          <div class="split-who">Participação</div>
+          <div class="split-pct">30%</div>
+          <div class="split-name">sobre a receita total gerada</div>
+        </div>
+      </div>
+
+      <p class="section-eyebrow">Investimento do Max (custos operacionais)</p>
+
+      <table class="invest-table fade-in">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fee fixo Solidagrowth</td>
+            <td>R$2.000</td>
+          </tr>
+          <tr>
+            <td>Tráfego pago — 300 inscritos a CPA de R$47</td>
+            <td>R$14.000</td>
+          </tr>
+          <tr>
+            <td>Plataforma de pagamento (Kiwify)</td>
+            <td>% sobre vendas</td>
+          </tr>
+          <tr>
+            <td>Ferramentas de transmissão e email</td>
+            <td>R$0 (gratuitas)</td>
+          </tr>
+          <tr>
+            <td><strong>Total de investimento fixo</strong></td>
+            <td><strong>R$16.000</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="section-eyebrow">Projeção de retorno — 3 cenários</p>
+      <p style="font:400 0.82rem/1.5 var(--font-sans);color:rgba(245,245,245,0.45);margin-bottom:18px;">Base: 300 inscritos × R$47 = R$14.100 · Mentoria: R$1.497/venda · Tráfego: R$14.000</p>
+
+      <div class="scenario-grid fade-in">
+        <div class="scenario-card scenario-ruim">
+          <div class="scenario-label">Cenário Ruim</div>
+          <div class="scenario-conv">2% de conversão · 6 vendas</div>
+          <div class="scenario-row"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row"><span>Receita mentoria</span><span>R$8.982</span></div>
+          <div class="scenario-row"><span>Receita total</span><span>R$23.082</span></div>
+          <div class="scenario-row"><span>Solidagrowth</span><span>R$8.924</span></div>
+          <div class="scenario-row highlight"><span>Max (líquido)</span><span>R$158</span></div>
+        </div>
+        <div class="scenario-card scenario-bom">
+          <div class="scenario-label">Cenário Bom</div>
+          <div class="scenario-conv">5% de conversão · 15 vendas</div>
+          <div class="scenario-row"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row"><span>Receita mentoria</span><span>R$22.455</span></div>
+          <div class="scenario-row"><span>Receita total</span><span>R$36.555</span></div>
+          <div class="scenario-row"><span>Solidagrowth</span><span>R$12.966</span></div>
+          <div class="scenario-row highlight"><span>Max (líquido)</span><span>R$9.589</span></div>
+        </div>
+        <div class="scenario-card scenario-otimo">
+          <div class="scenario-label">Cenário Ótimo</div>
+          <div class="scenario-conv">10% de conversão · 30 vendas</div>
+          <div class="scenario-row"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row"><span>Receita mentoria</span><span>R$44.910</span></div>
+          <div class="scenario-row"><span>Receita total</span><span>R$59.010</span></div>
+          <div class="scenario-row"><span>Solidagrowth</span><span>R$19.703</span></div>
+          <div class="scenario-row highlight"><span>Max (líquido)</span><span>R$25.307</span></div>
+        </div>
+      </div>
+
+      <div class="insight-box fade-in">
+        <div class="insight-label">Como é calculado o líquido do Max</div>
+        <p class="insight-text">
+          Receita total − fee fixo (R$2.000) − 30% da receita − tráfego (R$14.000). No cenário ruim o retorno é mínimo, mas o risco é compartilhado: a Solidagrowth também ganha pouco. Nos cenários bom e ótimo, os ganhos escalam para ambos os lados.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider-dark-cream"></div>
+
+  <!-- ============================================================
+       SEÇÃO 4 — PROPOSTA 2 (cream)
+  ============================================================ -->
+  <section class="section-cream">
+    <div class="section-inner">
+
+      <div class="proposal-hero fade-in">
+        <div class="proposal-num" style="color:rgba(179,147,95,0.2);">02</div>
+        <div class="proposal-title-block">
+          <div class="proposal-name">Fee Fixo + Participação Reduzida</div>
+          <div class="proposal-tagline">R$4.000 fixo + 20% da receita total gerada.</div>
+        </div>
+      </div>
+
+      <p class="section-eyebrow" style="color:var(--gold-deep);">O que entregamos</p>
+
+      <ul class="scope-list scope-list-light fade-in">
+        <li>Tudo da Proposta 1</li>
+        <li>Identidade visual do evento (capa do webinário, templates de stories, arte do grupo)</li>
+        <li>2 rodadas de revisão em qualquer material entregue</li>
+        <li>Relatório de resultados ao final do lançamento</li>
+      </ul>
+
+      <p class="section-eyebrow" style="color:var(--gold-deep);">Remuneração da Solidagrowth</p>
+
+      <div class="split-box fade-in">
+        <div class="split-card star-card-light" style="text-align:center;">
+          <div class="split-who">Fee Fixo</div>
+          <div class="split-pct" style="color:var(--gold-deep);">R$4.000</div>
+          <div class="split-name">pago antes de começar</div>
+        </div>
+        <div class="split-card star-card-light" style="text-align:center;">
+          <div class="split-who">Participação</div>
+          <div class="split-pct" style="color:var(--gold-deep);">20%</div>
+          <div class="split-name">sobre a receita total gerada</div>
+        </div>
+      </div>
+
+      <p class="section-eyebrow" style="color:var(--gold-deep);">Investimento total do Max</p>
+
+      <table class="invest-table invest-table-light fade-in">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fee fixo Solidagrowth</td>
+            <td>R$4.000</td>
+          </tr>
+          <tr>
+            <td>Tráfego pago — 300 inscritos a CPA de R$47</td>
+            <td>R$14.000</td>
+          </tr>
+          <tr>
+            <td>Plataforma de pagamento (Kiwify)</td>
+            <td>% sobre vendas</td>
+          </tr>
+          <tr>
+            <td>Ferramentas de transmissão e email</td>
+            <td>R$0 (gratuitas)</td>
+          </tr>
+          <tr>
+            <td><strong>Total de investimento fixo</strong></td>
+            <td><strong>R$18.000</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="section-eyebrow" style="color:var(--gold-deep);">Projeção de retorno — 3 cenários</p>
+      <p style="font:400 0.82rem/1.5 var(--font-sans);color:var(--muted);margin-bottom:18px;">Base: 300 inscritos × R$47 = R$14.100 · Mentoria: R$1.497/venda · Tráfego: R$14.000</p>
+
+      <div class="scenario-grid fade-in">
+        <div class="scenario-card scenario-ruim-light">
+          <div class="scenario-label scenario-label-light">Cenário Ruim</div>
+          <div class="scenario-conv scenario-conv-light">2% de conversão · 6 vendas</div>
+          <div class="scenario-row scenario-row-light"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row scenario-row-light"><span>Receita mentoria</span><span>R$8.982</span></div>
+          <div class="scenario-row scenario-row-light"><span>Receita total</span><span>R$23.082</span></div>
+          <div class="scenario-row scenario-row-light"><span>Solidagrowth</span><span>R$8.616</span></div>
+          <div class="scenario-row scenario-row-light highlight-light"><span>Max (líquido)</span><span>R$466</span></div>
+        </div>
+        <div class="scenario-card scenario-bom-light">
+          <div class="scenario-label scenario-label-light">Cenário Bom</div>
+          <div class="scenario-conv scenario-conv-light">5% de conversão · 15 vendas</div>
+          <div class="scenario-row scenario-row-light"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row scenario-row-light"><span>Receita mentoria</span><span>R$22.455</span></div>
+          <div class="scenario-row scenario-row-light"><span>Receita total</span><span>R$36.555</span></div>
+          <div class="scenario-row scenario-row-light"><span>Solidagrowth</span><span>R$11.311</span></div>
+          <div class="scenario-row scenario-row-light highlight-light"><span>Max (líquido)</span><span>R$11.244</span></div>
+        </div>
+        <div class="scenario-card scenario-otimo-light">
+          <div class="scenario-label scenario-label-light">Cenário Ótimo</div>
+          <div class="scenario-conv scenario-conv-light">10% de conversão · 30 vendas</div>
+          <div class="scenario-row scenario-row-light"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row scenario-row-light"><span>Receita mentoria</span><span>R$44.910</span></div>
+          <div class="scenario-row scenario-row-light"><span>Receita total</span><span>R$59.010</span></div>
+          <div class="scenario-row scenario-row-light"><span>Solidagrowth</span><span>R$15.802</span></div>
+          <div class="scenario-row scenario-row-light highlight-light"><span>Max (líquido)</span><span>R$29.208</span></div>
+        </div>
+      </div>
+
+      <div class="insight-box-light fade-in">
+        <div class="insight-label">Como é calculado o líquido do Max</div>
+        <p class="insight-text">
+          Receita total − fee fixo (R$3.000) − 20% da receita − tráfego (R$14.000). Mesmo no cenário ruim o Max já recupera parte do investimento. No cenário ótimo, fica com R$30.208 líquidos.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider-cream-dark"></div>
+
+  <!-- ============================================================
+       SEÇÃO 5 — PROPOSTA 3 (grafite-deep)
+  ============================================================ -->
+  <section class="section-deep">
+    <div class="section-inner">
+
+      <div class="proposal-hero fade-in">
+        <div class="proposal-num" style="color:rgba(212,175,55,0.1);">03</div>
+        <div class="proposal-title-block">
+          <div class="proposal-name">Fee Fixo por Projeto</div>
+          <div class="proposal-tagline">Você paga um valor fechado. Tudo que gerar é 100% seu.</div>
+        </div>
+      </div>
+
+      <p class="section-eyebrow">O que entregamos</p>
+
+      <ul class="scope-list fade-in">
+        <li>Tudo das Propostas 1 e 2</li>
+        <li>Consultoria de posicionamento da mentoria (ajuste de oferta e preço)</li>
+        <li>Suporte por WhatsApp durante todo o processo (até 30 dias)</li>
+        <li>Planejamento do próximo lançamento ao final (roadmap)</li>
+      </ul>
+
+      <p class="section-eyebrow">Remuneração da Solidagrowth</p>
+
+      <div class="split-box fade-in">
+        <div class="split-card split-card-dark">
+          <div class="split-who">Fee Fixo Total</div>
+          <div class="split-pct">R$10.000</div>
+          <div class="split-name">sem participação na receita</div>
+        </div>
+        <div class="split-card split-card-dark">
+          <div class="split-who">Receita do Lançamento</div>
+          <div class="split-pct">100%</div>
+          <div class="split-name">fica integralmente com o Max</div>
+        </div>
+      </div>
+
+      <p class="section-eyebrow">Investimento total do Max</p>
+
+      <table class="invest-table fade-in">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Valor</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Fee fixo Solidagrowth</td>
+            <td>R$10.000</td>
+          </tr>
+          <tr>
+            <td>Tráfego pago — 300 inscritos a CPA de R$47</td>
+            <td>R$14.000</td>
+          </tr>
+          <tr>
+            <td>Plataforma de pagamento (Kiwify)</td>
+            <td>% sobre vendas</td>
+          </tr>
+          <tr>
+            <td>Ferramentas de transmissão e email</td>
+            <td>R$0 (gratuitas)</td>
+          </tr>
+          <tr>
+            <td><strong>Total de investimento fixo</strong></td>
+            <td><strong>R$24.000</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="section-eyebrow">Projeção de retorno — 3 cenários</p>
+      <p style="font:400 0.82rem/1.5 var(--font-sans);color:rgba(245,245,245,0.45);margin-bottom:18px;">Base: 300 inscritos × R$47 = R$14.100 · Mentoria: R$1.497/venda · Tráfego: R$14.000</p>
+
+      <div class="scenario-grid fade-in">
+        <div class="scenario-card scenario-ruim">
+          <div class="scenario-label">Cenário Ruim</div>
+          <div class="scenario-conv">2% de conversão · 6 vendas</div>
+          <div class="scenario-row"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row"><span>Receita mentoria</span><span>R$8.982</span></div>
+          <div class="scenario-row"><span>Receita total</span><span>R$23.082</span></div>
+          <div class="scenario-row"><span>Solidagrowth</span><span>R$10.000</span></div>
+          <div class="scenario-row alert"><span>Max (líquido)</span><span>−R$918</span></div>
+        </div>
+        <div class="scenario-card scenario-bom">
+          <div class="scenario-label">Cenário Bom</div>
+          <div class="scenario-conv">5% de conversão · 15 vendas</div>
+          <div class="scenario-row"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row"><span>Receita mentoria</span><span>R$22.455</span></div>
+          <div class="scenario-row"><span>Receita total</span><span>R$36.555</span></div>
+          <div class="scenario-row"><span>Solidagrowth</span><span>R$10.000</span></div>
+          <div class="scenario-row highlight"><span>Max (líquido)</span><span>R$12.555</span></div>
+        </div>
+        <div class="scenario-card scenario-otimo">
+          <div class="scenario-label">Cenário Ótimo</div>
+          <div class="scenario-conv">10% de conversão · 30 vendas</div>
+          <div class="scenario-row"><span>Receita inscrições</span><span>R$14.100</span></div>
+          <div class="scenario-row"><span>Receita mentoria</span><span>R$44.910</span></div>
+          <div class="scenario-row"><span>Receita total</span><span>R$59.010</span></div>
+          <div class="scenario-row"><span>Solidagrowth</span><span>R$10.000</span></div>
+          <div class="scenario-row highlight"><span>Max (líquido)</span><span>R$35.010</span></div>
+        </div>
+      </div>
+
+      <div class="insight-box fade-in">
+        <div class="insight-label">Atenção: risco no cenário ruim</div>
+        <p class="insight-text">
+          No cenário de 2% de conversão, o Max teria prejuízo de R$918 após descontar fee e tráfego. Esta proposta só faz sentido se houver confiança alta no resultado — ou se o fee for parcelado (ex: R$5.000 antes + R$5.000 após o evento).
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider-dark-cream"></div>
+
+  <!-- ============================================================
+       SEÇÃO 6 — COMPARATIVO (cream)
+  ============================================================ -->
+  <section class="section-cream">
+    <div class="section-inner">
+
+      <p class="section-eyebrow" style="color:var(--gold-deep);">Comparativo</p>
+      <h2 class="section-title">As três propostas lado a lado.</h2>
+      <p class="section-desc">Para facilitar a escolha.</p>
+
+      <table class="compare-table fade-in">
+        <thead>
+          <tr>
+            <th></th>
+            <th class="col-rec">★ Proposta 1</th>
+            <th>Proposta 2</th>
+            <th>Proposta 3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Modelo</td>
+            <td class="col-rec">R$2.000 fixo + 30%</td>
+            <td>R$4.000 fixo + 20%</td>
+            <td>R$10.000 fixo</td>
+          </tr>
+          <tr>
+            <td>Investimento fixo total do Max</td>
+            <td class="col-rec">R$16.000</td>
+            <td>R$18.000</td>
+            <td>R$24.000</td>
+          </tr>
+          <tr>
+            <td>Max líquido — cenário ruim (2%)</td>
+            <td class="col-rec">R$158</td>
+            <td>R$466</td>
+            <td style="color:#f87171;font-weight:700;">−R$918</td>
+          </tr>
+          <tr>
+            <td>Max líquido — cenário bom (5%)</td>
+            <td class="col-rec">R$9.589</td>
+            <td>R$11.244</td>
+            <td>R$12.555</td>
+          </tr>
+          <tr>
+            <td>Max líquido — cenário ótimo (10%)</td>
+            <td class="col-rec">R$25.307</td>
+            <td>R$29.208</td>
+            <td>R$35.010</td>
+          </tr>
+          <tr>
+            <td>Risco financeiro para o Max</td>
+            <td class="col-rec">Baixo</td>
+            <td>Médio</td>
+            <td>Alto</td>
+          </tr>
+          <tr>
+            <td>Melhor para quem</td>
+            <td class="col-rec">Quer risco mínimo</td>
+            <td>Quer equilíbrio</td>
+            <td>Confia no resultado</td>
+          </tr>
+        </tbody>
+      </table>
+
+    </div>
+  </section>
+
+  <div class="divider-cream-dark"></div>
+
+  <!-- ============================================================
+       SEÇÃO 7 — RECOMENDAÇÃO / CTA (grafite)
+  ============================================================ -->
+  <section class="section-dark">
+    <div class="section-inner">
+
+      <p class="section-eyebrow">Nossa Recomendação</p>
+      <h2 class="section-title">Indicamos a Proposta 1.</h2>
+      <p class="section-desc" style="margin-bottom:32px;">E vamos te dizer por quê de forma direta.</p>
+
+      <div class="cta-box fade-in">
+        <div class="cta-title">Proposta 1 — R$2.000 fixo + 30%</div>
+        <p class="cta-sub">Com essa proposta, nossos interesses são 100% alinhados. O fee fixo cobre o básico — e a participação nos faz trabalhar pelo máximo. Só ganhamos bem se você ganhar bem.</p>
+        <div class="cta-stats">
+          <div>
+            <div class="cta-stat-val">R$2.000</div>
+            <div class="cta-stat-label">Fee fixo</div>
+          </div>
+          <div>
+            <div class="cta-stat-val">R$25k+</div>
+            <div class="cta-stat-label">Max líquido (ótimo)</div>
+          </div>
+          <div>
+            <div class="cta-stat-val">R$59k</div>
+            <div class="cta-stat-label">Receita total (ótimo)</div>
+          </div>
+          <div>
+            <div class="cta-stat-val">21 dias</div>
+            <div class="cta-stat-label">Para o lançamento</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-steps fade-in">
+        <div class="next-step-card">
+          <div class="next-step-label">O que você ganha</div>
+          <div class="next-step-text">Execução completa sem custo fixo. Risco limitado ao investimento em anúncios. Estrutura profissional que antes não existia.</div>
+        </div>
+        <div class="next-step-card">
+          <div class="next-step-label">O que nós fazemos</div>
+          <div class="next-step-text">Estratégia, página, reels, anúncios, script do webinário, acompanhamento ao vivo e follow-up pós-evento. Do zero ao fechamento.</div>
+        </div>
+        <div class="next-step-card">
+          <div class="next-step-label">Próximo passo</div>
+          <div class="next-step-text">Você escolhe a proposta, alinhamos a data do webinário e começamos imediatamente. A janela ideal é nas próximas 3 semanas.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="footer-logo">
+      Sólida<span style="color:var(--gold)">.</span> Growth
+    </div>
+    <div class="footer-text">
+      Proposta para Max Douglas · @bebe.entende · Abril de 2026<br>
+      Elaborado por Danilo — Sólida Growth
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — Animações de entrada
+  ============================================================ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.fade-in').forEach(function (el) {
+        observer.observe(el);
+      });
+    });
+  </script>
+
+</body>
+</html>
